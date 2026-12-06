@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Entrega Brasil</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="brand" id="homeBtn" aria-label="Voltar ao início"><span class="logo">EB</span><strong>Entrega Brasil</strong></button>
+      <div class="status"><span>⭐ <b id="score">0</b></span><span>R$ <b id="money">0</b></span></div>
+    </header>
+
+    <main>
+      <section id="menu" class="screen active">
+        <div class="hero">
+          <div><p class="eyebrow">Centro da cidade</p><h1>Sua rota começa aqui</h1><p>Faça entregas, cuide do combustível e leve sua carreira ao topo.</p></div>
+          <button class="primary" id="playBtn">Começar expediente</button>
+        </div>
+        <div class="cards">
+          <article><span class="icon">🛵</span><div><small>Melhor veículo</small><strong id="vehicleName">Moto Básica</strong></div></article>
+          <article><span class="icon">⚡</span><div><small>Entregas</small><strong id="jobsDone">0 concluídas</strong></div></article>
+        </div>
+        <h2>Serviços</h2>
+        <div class="services">
+          <button class="service active"><span>🍔</span><b>Comida</b><small>Rápida</small></button>
+          <button class="service"><span>📦</span><b>Pacotes</b><small>Renda extra</small></button>
+          <button class="service"><span>🧺</span><b>Mercado</b><small>Caixas grandes</small></button>
+        </div>
+      </section>
+
+      <section id="game" class="screen">
+        <div class="gameHud">
+          <button id="exitBtn" class="ghost">← Sair</button>
+          <div class="hudStats"><span>⏱ <b id="timer">60</b>s</span><span>⛽ <b id="fuel">100</b>%</span></div>
+        </div>
+        <div id="map" aria-label="Mapa da cidade">
+          <div class="road road-h r1"></div><div class="road road-h r2"></div><div class="road road-h r3"></div>
+          <div class="road road-v v1"></div><div class="road road-v v2"></div><div class="road road-v v3"></div>
+          <div class="block b1">Praça</div><div class="block b2">Mercado</div><div class="block b3">Centro</div><div class="block b4">Residencial</div>
+          <div id="destination" class="destination"><span>📍</span></div>
+          <div id="rider" class="rider"><span>🛵</span></div>
+        </div>
+        <div class="mission"><div><small>ENTREGA ATUAL</small><strong id="missionText">Vá ao ponto marcado</strong></div><b id="reward">R$ 25</b></div>
+      </section>
+
+      <section id="garage" class="screen">
+        <h1>Garagem</h1><p>Melhore seu veículo para ter mais velocidade e eficiência.</p>
+        <div class="upgradeGrid">
+          <button class="upgrade" data-upgrade="speed"><span>🏍️</span><div><b>Motor</b><small>Velocidade <i id="speedLv">1</i></small></div><strong id="speedCost">R$ 100</strong></button>
+          <button class="upgrade" data-upgrade="tank"><span>⛽</span><div><b>Tanque</b><small>Eficiência <i id="tankLv">1</i></small></div><strong id="tankCost">R$ 100</strong></button>
+          <button class="upgrade" data-upgrade="tips"><span>🤝</span><div><b>Atendimento</b><small>Gorjetas <i id="tipsLv">1</i></small></div><strong id="tipsCost">R$ 100</strong></button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottomNav">
+      <button data-screen="menu" class="active"><span>🏠</span><small>Início</small></button>
+      <button data-screen="garage"><span>🛠️</span><small>Garagem</small></button>
+    </nav>
+  </div>
+
+  <div id="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>
